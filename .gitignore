@@ -1,0 +1,9 @@
+.DS_Store
+.lake/
+*.olean
+*.aux
+*.out
+*.log
+*.fdb_latexmk
+*.fls
+__pycache__/

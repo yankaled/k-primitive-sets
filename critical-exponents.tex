@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.84in]{geometry}
+\usepackage[hidelinks,pdfauthor={Yan Kaled},pdftitle={The critical exponents of k-primitive sets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\supp}{\mathcal P}
+\newcommand{\lo}{P^-}
+\newcommand{\hi}{P^+}
+\newcommand{\vp}{\nu_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\title[Critical exponents of $k$-primitive sets]{The critical exponents of $k$-primitive sets}
+\author{Yan Kaled}
+\address{Independent Researcher}
+\date{}
+\thanks{This work was developed with assistance from OpenAI Codex. The system helped develop the proofs, draft the manuscript, write the Lean formalization and check the numerical estimates. Corrections are welcome.}
+\begin{document}
+\begin{abstract}
+A set of integers greater than one is $k$-primitive if no member divides a product of at most $k$ distinct other members. We prove that for every integer $k\ge 2$ the critical exponent of Chan, Lichtman and Pomerance is $\tau_k=1/k$. At this exponent the sum of the inverse $k$th roots of the members of any finite $k$-primitive set is at most the corresponding sum over its distinct prime divisors. Equality holds exactly for sets of primes. The proof assigns divisors to the members so that divisors with the same prime support form an antichain. The same critical exponent holds when repetitions are allowed in the forbidden products.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $k$ be a positive integer. A set $T\subseteq\Z_{>1}$ is \emph{$k$-primitive} if
+\[
+ t\nmid\prod_{u\in U}u
+ \qquad(t\in T,\quad U\subseteq T\setminus\{t\},\quad 1\le |U|\le k).
+\]
+It is \emph{strongly $k$-primitive} if the same condition holds for multisets $U$ of size at most $k$. Write $\supp(T)$ for the set of primes dividing at least one member of $T$.
+
+Chan, Lichtman and Pomerance \cite{two,clp} asked for which real exponents $\lambda$ the inequality
+\begin{equation}\label{cut}
+  \sum_{\substack{t\in T\\t\le x}} t^{-\lambda}
+  \ \le\ \sum_{\substack{p\le x\\p\ {\rm prime}}}p^{-\lambda}
+  \qquad(x\ge2)
+\end{equation}
+holds for every $k$-primitive set $T$. Let $\tau_k$ be the infimum of these exponents and let $\tau_k^{(\mathrm{s})}$ denote the analogous infimum for strongly $k$-primitive sets. For $k=1$ the threshold is $1.1403\ldots$, by Banks and Martin \cite{bm}. We determine the exact threshold for every $k\ge2$.
+
+\begin{theorem}\label{main}
+Let $k\ge2$ be an integer. For every finite $k$-primitive set $T$,
+\begin{equation}\label{support}
+ \sum_{t\in T} t^{-1/k}\ \le\ \sum_{p\in\supp(T)}p^{-1/k}.
+\end{equation}
+Equality holds if and only if every member of $T$ is prime.
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+For each integer $k\ge2$, inequality \eqref{cut} holds for every $k$-primitive set and every $x\ge2$ if and only if $\lambda\ge1/k$. The equivalence also holds for strongly $k$-primitive sets. In particular,
+\[
+ \tau_k^{(\mathrm{s})}=\tau_k=1/k.
+\]
+\end{corollary}
+
+\subsection{Previous results}
+Chan, Lichtman and Pomerance \cite[Theorem 3]{two} proved $1/2\le\tau_2\le0.7983$. They asked for its exact value in \cite[\S1]{clp}. For the general case, writing $p_k$ for the $k$th prime, they proved
+\[
+ \frac1k\le\tau_k^{(\mathrm{s})}\le\tau_k\le \frac{1.5}{\log p_k},
+ \qquad \tau_k^{(\mathrm{s})}\le\frac{3\log k}{k}
+\]
+and asked to narrow the gap \cite[Theorems 2 and 4]{clp}. Corollary~\ref{sharp} closes this gap. Badalov \cite{bad} proved \eqref{support} with its equality case for $k=2$ when each member has at most four prime factors counted with multiplicity. Theorem~\ref{main} imposes no restriction on the number of prime factors. The least common multiple variant in \cite[\S1.1]{clp} is a separate question.
+
+\subsection{The role of distinctness}
+To bound the contribution of $t$ one would like to split its prime factors into $k$ groups of comparable product. If every group product divides another member, those members might cover $t$ only with repetitions. For example, $\{4,5,6\}$ is 2-primitive even though both copies of $2$ in $4$ divide $6$ \cite[\S1.1]{clp}.
+
+We use the greedy grouping of Pach and S\'andor \cite[proof of Theorem 1]{ps}, but select just one group at a time. When another member covers that group, we remove everything it covers and regroup the remaining factors. We use each such member, called a \emph{witness}, at most once. The final group product $d_t$ may still divide an earlier witness. In that event the original member has strictly higher multiplicity at every prime of $d_t$ than the witness has. This gives an antichain of divisors on each fixed prime support, which suffices for the weighted estimate when $k\ge3$. For $k=2$ there can be at most one earlier witness, allowing a separate estimate.
+
+The argument needs $d_t$ to be composite. We first remove the configurations that could give a prime as the final group product, keeping track of the number of witnesses still available for each member. This step refines the removal of multiples of a prime in \cite[\S3]{two}.
+
+For $n>1$ let $\lo(n)$ and $\hi(n)$ denote its least and greatest prime factors. Write $\vp(n)$ for the exponent of $p$ in $n$.
+\section{Removing primes with a dominant exponent}
+Fix $k\ge2$, put $\alpha=1/k$, $\beta=1-\alpha$, and give each supporting prime $p$ a budget $p^{-\alpha}$. Define
+\[
+ c_2=\frac25,\qquad c_p=\frac5{4p}\quad(p\ge3).
+\]
+We use two elementary estimates. For $0\le s\le k-1$,
+\begin{equation}\label{budget}
+ p^{-(s+1)/k}+\frac{s}{k}c_p\le p^{-1/k},
+\end{equation}
+strictly if $s>0$. The left side of \eqref{budget} is convex in $s$, so it suffices to check the endpoints. At $s=k-1$ we need $p^\beta-1>\beta p c_p$. By convexity in the exponent,
+\[
+ p^\beta-1\ge 2\beta(\sqrt p-1)>\beta p c_p,
+\]
+since $\beta\ge1/2$ and $2(\sqrt p-1)>p c_p$ at $2$ and for all $p\ge3$.
+
+For a set $D$ of $m\le k$ distinct prime divisors of $t$, let $n$ be the result of removing \emph{all} copies of these primes from $t$, and put $h=k-m$. Then
+\begin{equation}\label{row}
+ t^{-1/k}\le \frac1k\sum_{p\in D}c_p+
+ \begin{cases} n^{-1/h}&h>0,\\0&h=0.\end{cases}
+\end{equation}
+Indeed, take the $m$ numbers $c_p$ and, if $h>0$, another $h$ copies of $(k/h)n^{-1/h}$. Their product is at least $1/t$. To see this, the factors $pc_p$ are $4/5$ at $2$ and $5/4$ elsewhere. Their product is at least one unless $D=\{2\}$, when $(k/h)^h\ge2$ compensates. When $h=0$, there are $k$ distinct primes and $t\ge\prod_{p\in D}p$. Now apply AM--GM.
+
+\subsection*{Removal procedure}
+Keep the original members as indices, so that two equal intermediate values would still be distinguished. For each index $t$, the set $D_t$ records the primes stripped from $t$, the value $n_t$ is the remaining part, and $h_t=k-|D_t|$ counts the available witnesses. Each active $t$ starts with $D_t=\varnothing$, $n_t=t$, $h_t=k$. Whenever $h_t=0$, retire $t$ with no remaining cost by \eqref{row}. Otherwise, if some active $t$ and some prime $p\mid n_t$ satisfy
+\begin{equation}\label{dom}
+ \vp(n_t)>\sum_{u\ne t}\vp(n_u),\qquad
+ s=\#\{u\ne t:p\mid n_u\}\le k-1
+\end{equation}
+among the active indices, retire $t$ as the owner of $p$. For each of those $s$ other indices $u$, add $p$ to $D_u$, strip all copies of $p$ from $n_u$, and reduce $h_u$ by one. Repeat until neither operation applies. Give the retirement of indices with $h_t=0$ priority, so that the update never makes $h_u$ negative.
+
+Each operation removes an index, so the procedure terminates. The prime $p$ disappears permanently. By \eqref{row}, it suffices to pay $n_t^{-1/h_t}$ for its owner and $c_p/k$ for each of the $s$ affected indices. Since $p^{s+1}\mid n_t$ and $h_t\le k$, \eqref{budget} covers the total. Earlier charges in \eqref{row} remain paid by earlier primes.
+
+
+\section{A divisor for each surviving member}
+Let $I$ be the surviving indices. Each $t\in I$ has $1\le h_t\le k$ and
+\begin{equation}\label{invariant}
+ n_t\nmid\prod_{u\in U} n_u
+ \qquad(U\subseteq I\setminus\{t\},\ |U|\le h_t).
+\end{equation}
+Indeed each stripped prime power of $t$ divides its original owner by \eqref{dom}. These $k-h_t$ owners are distinct retired indices. Adding them to $U$ would cover the original $t$ with at most $k$ distinct other members. The empty product in \eqref{invariant} shows $n_t>1$.
+
+\begin{lemma}\label{lab}
+For each $t\in I$ there is a composite divisor $d_t\mid n_t$ satisfying
+\begin{equation}\label{wt}
+ n_t^{-1/h_t}\le \frac{\lo(d_t)^\beta}{d_t}.
+\end{equation}
+If $d_t\mid n_u$ for another $u\in I$, then $\vp(n_t)>\vp(n_u)$ for every prime $p\mid d_t$.
+\end{lemma}
+\begin{proof}
+Fix $t$, write $h=h_t$, and start with $U=\varnothing$. After choosing $|U|$ distinct witnesses in $I\setminus\{t\}$, put
+\[
+ \ell=h-|U|,\qquad R=\frac{n_t}{\gcd(n_t,\prod_{u\in U}n_u)}.
+\]
+We maintain $\ell\ge1$ and $1<R\le n_t^{\ell/h}$. Split the prime copies of $R$ in decreasing order among $\ell$ groups, initially of product one. Place each copy in a group of least current product. Take a group of largest final product $d$, and let $q=\lo(d)$. Just before its last copy was placed its product was $d/q$. Every other group ends with product at least $d/q$. Thus
+\[
+ R^{1/\ell}\le d,\qquad d^\ell\le Rq^{\ell-1}.
+\]
+If $d\mid n_u$ for some unused $u\ne t$, add $u$ to $U$. The new residual is $R/\gcd(R,n_u)$, as one sees prime by prime. It is at most $R/d\le R^{1-1/\ell}\le n_t^{(\ell-1)/h}$. It exceeds one by \eqref{invariant}, so this step cannot occur at $\ell=1$.
+
+At termination put $d_t=d$. Then $d\le n_t^{1/h}q^{1-1/\ell}\le n_t^{1/h}q^\beta$. Every other index $u$ for which $d\mid n_u$ belongs to $U$. Since $d\mid R$, for each prime $p\mid d$ we have $\vp(n_t)>\sum_{u\in U}\vp(n_u)$. If $d=p$ is prime, this sum includes every other holder of $p$, and there are at most $h-1\le k-1$ of them. This contradicts termination of the removal procedure.
+\end{proof}
+
+Call $d_t$ the label of $t$. Suppose $t\ne u$, $d_t\mid d_u$ and the labels have the same prime support. Since $d_t\mid n_u$, Lemma~\ref{lab} gives $\vp(n_t)>\vp(n_u)\ge\vp(d_u)$ for every $p\mid d_u$. Hence $d_u\mid n_t$, and the lemma with $u,t$ interchanged gives the opposite strict inequalities. Thus the labels are distinct and form a divisibility antichain on each fixed support.
+
+
+\section{A bound for antichains on each support}
+\begin{lemma}\label{ac}
+Let $p$ be prime, $\beta\ge2/3$, and $E$ a finite set of integers $e>1$ with $\hi(e)\le p$. Suppose that among members with identical sets of prime divisors no two distinct members divide one another. Then
+\[
+ \sum_{e\in E}\frac{\lo(e)^\beta}{e}<p^\beta .
+\]
+\end{lemma}
+\begin{proof}
+Divide by $p^\beta$. Each term decreases weakly with $\beta$, so take $\beta=2/3$. For each prime $q\le p$ at most one pure power of $q$ occurs. For a member with two or more prime divisors write $e=q^a r^b m$, where $q<r$ are its two least distinct primes and all primes of $m$ exceed $r$. At fixed $q,r,m$ the sum of $q^{1-a}r^{1-b}$ is at most one. Indeed the integers $q^{a-1}r^{b-1}$ form an antichain. If it contains one it is a singleton. Otherwise partition by divisibility by $q$, divide that part by $q$ and the rest by $r$, and induct on the maximum of the antichain. Division by the same prime preserves incomparability in each part. The reciprocal sum is at most $1/q+1/r\le1$.
+
+Summing freely over $m$ now bounds the original sum by $F(p)=S(p)+B(p)$ with all indices prime, where
+\[
+ S(p)=\sum_{q\le p}q^{-1/3},\qquad
+ B(p)=\sum_{q<r\le p}\frac{q^{-1/3}}{r}
+        \prod_{r<s\le p}\frac{s}{s-1}.
+\]
+If $v$ precedes $p$, then $B(p)=pB(v)/(p-1)+S(v)/p$. Starting with $B(2)=0$ gives the following rational bounds. Each entry in the second row can be checked by cubing. The third uses those bounds without intermediate rounding.
+\[
+\begin{array}{c|cccc}
+ p&2&3&5&7\\ \hline
+ 1000p^{-1/3}<&794&694&585&523\\
+ 1000F(p)\le&794&1753&2702&3626
+\end{array}
+\]
+In each case $F(p)<p^{2/3}$. We proceed by induction over primes $p\ge11$. The recurrence and $S(p)=S(v)+p^{-1/3}$ give
+$F(p)\le pF(v)/(p-1)+p^{-1/3}$. Write $x=1/p$. If $v\le p-4$, concavity gives
+\[
+ \frac{F(p)}{p^{2/3}}<\frac{1-8x/3}{1-x}+x<1.
+\]
+Otherwise $v=p-2$ and the prime preceding $v$ is at most $p-6$, since one of $p,p-2,p-4$ is divisible by three. Two applications of the recurrence bound and the induction hypothesis give
+\[
+ \frac{F(p)}{p^{2/3}}<
+ \frac{(1-6x)^{2/3}(1-2x)}{(1-x)(1-3x)}
+ +\frac{x(1-2x)^{-1/3}}{1-x}+x .
+\]
+Use $(1-6x)^{2/3}\le1-4x$ and $(1-2x)^{-1/3}\le1/(1-x)$, the latter from $(1-x)^3\le1-2x$. After multiplying by $(1-x)(1-3x)$, the first two terms together are at most $(1-4x)(1-2x)+x(1-2x)=1-5x+6x^2$ since $(1-3x)/(1-x)\le1-2x$. This is less than $(1-x)^2(1-3x)$ for $0<x<1/3$.
+\end{proof}
+
+\section{Summing the remaining costs}
+For each remaining supporting prime $p$ consider $I_p=\{t\in I:\hi(d_t)=p\}$. We will show
+\begin{equation}\label{center}
+ \sum_{t\in I_p}n_t^{-1/h_t}<p^{-1/k}.
+\end{equation}
+For $k\ge3$, take $E=\{d_t/p:t\in I_p\}$. Each quotient exceeds one since $d_t$ is composite. Distinct labels give distinct quotients. If two quotients have the same support then so do their labels. Comparability of the quotients would imply comparability of the labels. Removing a largest prime leaves the least prime unchanged. Lemmas~\ref{lab} and~\ref{ac} therefore bound the left side by
+\[
+ \frac1p\sum_{e\in E}\frac{\lo(e)^\beta}{e}<p^{\beta-1}.
+\]
+
+\subsection*{The case \texorpdfstring{$k=2$}{k = 2}}
+Here put $W(e)=\max\{2,\sqrt{\lo(e)}\}/e$. For any finite divisibility antichain $E$ of integers $e>1$ with $\hi(e)\le p$ we have
+\begin{equation}\label{two}
+ \sum_{e\in E}W(e)<\sqrt p.
+\end{equation}
+Induct on the prime $p$ and then on the largest element, with the empty set immediate. For $p=2$ at most one power of two occurs and its weight is at most one. Otherwise the multiples of $p$ contribute at most $\max\{2,\sqrt p\}/p$. Indeed if $p$ occurs it is the only multiple. If it does not, divide all multiples by $p$ and use the inner induction and $W(pe)\le W(e)/p$. The total at $p=3$ is at most $1+2/3<\sqrt3$. At $p\ge5$ it is at most $\sqrt{p-2}+1/\sqrt p<\sqrt p$.
+
+We now return to $I_p$. Take the divisibility-minimal labels $d$ among those indexed by $I_p$. For each such $d=d_t$ sum the costs of all indices $u\in I_p$ with $d\mid d_u$. If only $t$ is counted, the sum is at most $W(d)$ by Lemma~\ref{lab}. Otherwise another holder of $d$ was used in constructing $d_t$, and only one is possible since $|U|\le h_t-1\le1$. Thus $h_t=2$. For that other holder $u$, the divisibility $d\mid R$ in the construction gives $d^2\mid n_t$, since $d\mid n_u$ as well. The cost of $t$ is at most $1/d$. Write $d_u=bd$ with $b>1$. The cost of $u$ is at most $\sqrt{\lo(d_u)}/(bd)\le1/(\sqrt b\,d)$. Together they cost less than $2/d\le W(d)$.
+
+Every label is divisible by a minimal one, so each index is counted at least once. If $M$ is the set of minimal labels, then $\{d/p:d\in M\}$ is an antichain of integers greater than one. Since $W(d)=W(d/p)/p$ for $d\in M$, we obtain
+\[
+ \sum_{t\in I_p}n_t^{-1/h_t}\le\sum_{d\in M}W(d)
+ =\frac1p\sum_{d\in M}W(d/p)<\frac1{\sqrt p}
+\]
+by \eqref{two}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sum \eqref{row} over the original indices. Each removed prime pays at most its budget by \eqref{budget}, and \eqref{center} handles all survivors. The inequality is strict if any index survives or any removal has $s>0$. Otherwise no stripping occurred, and each member $t$ is paid by its own prime $p\mid t$, strictly unless $t=p$. Sets of primes give equality. \end{proof}
+
+\section{The cutoff and the matching construction}
+\begin{proof}[Proof of Corollary~\ref{sharp}]
+For $\lambda=1/k$, apply Theorem~\ref{main} to $T\cap[2,x]$. Every supporting prime is at most $x$. Let $D(y)$ be the prime sum minus the set sum at this exponent through $y$. For $\delta=\lambda-1/k>0$, partial summation gives the difference at $\lambda$ as
+\[
+ x^{-\delta}D(x)+\delta\int_1^x D(y)y^{-1-\delta}\,dy\ge0.
+\]
+This holds also for infinite $T$, since only its finite truncation is used.
+
+For the reverse implication we give a variant of the lower construction in \cite[\S1]{clp}. We use integer affine functions in place of the finite-field polynomials of Pach and S\'andor \cite[Lemma 11 and Theorem 7]{ps}.
+
+Fix $0\le\lambda<1/k$. Choose $a$ with
+\[
+ \frac{(k+1)\lambda}{1+\lambda}<a<1.
+\]
+Put $D=(k+1)^2$ and $m=\lfloor n^a\rfloor+1$. For all sufficiently large integers $n$ there are at least $Dm$ primes in $[m,n]$. Indeed, the elementary Chebyshev bound $\pi(n)\gg n/\log n$ gives $\pi(n)\ge(D+1)m$ since $\log n=o(n^{1-a})$. Choose $Dm$ such primes, all distinct, indexed by
+\[
+ p_{i,j},\qquad 0\le i\le k,\quad 0\le j<(k+1)m.
+\]
+Denote this set of primes by $P$. For $0\le u,v<m$ form
+\[
+ t_{u,v}=\prod_{i=0}^k p_{i,u+iv}.
+\]
+Two distinct affine functions agree at most once. Thus the $m^2$ products are distinct and any two share at most one prime. Even with repetitions, $k$ other products cannot cover all $k+1$ primes of a given product.
+
+Adjoin every prime up to $x=n^{k+1}$ outside $P$. Each is coprime to all other members, so the enlarged set is strongly $k$-primitive. The adjoined primes cancel in \eqref{cut}. The products contribute at least $m^2 n^{-(k+1)\lambda}$, while $P$ contributes at most $Dm^{1-\lambda}$. Their ratio is at least
+\[
+ \frac{m^{1+\lambda}}{D n^{(k+1)\lambda}}
+ \ \ge\ \frac{n^{a(1+\lambda)-(k+1)\lambda}}{D},
+\]
+which tends to infinity. For $\lambda<0$ the set $\{3,4\}$ violates \eqref{cut} at $x=4$.
+\end{proof}
+
+\section*{Formal verification}
+The ancillary files give Lean 4 proofs of Theorem~\ref{main} and Corollary~\ref{sharp} with Mathlib. In the namespace \texttt{KPrim}, the theorems \texttt{k\_primitive\_endpoint} and \texttt{endpoint\_equality} establish \eqref{support} and its equality condition. The declarations \texttt{ordinary\_iff} and \texttt{strong\_iff} characterize the admissible real exponents. Finally, \texttt{critical\_exponents} identifies the two infima with $1/k$.
+
+\begin{thebibliography}{9}
+\bibitem{bad} E. Badalov, \emph{The critical exponent for 2-primitive sets with at most four prime factors}, preprint (2026), \doi{10.6084/m9.figshare.35188549}.
+\bibitem{bm} W. D. Banks and G. Martin, \emph{Optimal primitive sets with restricted primes}, Integers \textbf{13} (2013), A69. \arx{1301.0948}.
+\bibitem{two} T. H. Chan, J. D. Lichtman and C. Pomerance, \emph{A generalization of primitive sets and a conjecture of Erd\H os}, Discrete Anal. (2020), Paper No.~16, 13 pp. \doi{10.19086/da.17290}.
+\bibitem{clp} T. H. Chan, J. D. Lichtman and C. Pomerance, \emph{On the critical exponent for $k$-primitive sets}, Combinatorica \textbf{42} (2022), 729--747. \doi{10.1007/s00493-021-4695-2}.
+\bibitem{ps} P. P. Pach and Cs. S\'andor, \emph{Multiplicative bases and an Erd\H os problem}, Combinatorica \textbf{38} (2018), 1175--1203. \arx{1602.06724}.
+\end{thebibliography}
+\end{document}
