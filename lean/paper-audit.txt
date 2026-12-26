@@ -1,0 +1,42 @@
+def KPrim.Primitive : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Finset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → #B ≤ k → ¬t ∣ ∏ b ∈ B, b
+def KPrim.Strong : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Multiset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → B.card ≤ k → ¬t ∣ B.prod
+def KPrim.through : Set ℕ → ℝ → Finset ℕ :=
+fun A x => {x ∈ range (⌊x⌋₊ + 1) | x ∈ A}
+KPrim.mem_through {n : ℕ} {A : Set ℕ} {x : ℝ} (hx : 0 ≤ x) : n ∈ through A x ↔ n ∈ A ∧ ↑n ≤ x
+def KPrim.Dominates : Set ℕ → ℝ → Prop :=
+fun A r => ∀ (x : ℝ), 2 ≤ x → ∑ t ∈ through A x, ↑t ^ (-r) ≤ ∑ p ∈ through {p | Nat.Prime p} x, ↑p ^ (-r)
+def KPrim.tau : ℕ → ℝ :=
+fun k => sInf {r | ∀ (A : Set ℕ), Primitive k A → Dominates A r}
+def KPrim.tauStrong : ℕ → ℝ :=
+fun k => sInf {r | ∀ (A : Set ℕ), Strong k A → Dominates A r}
+def KPrim.safe : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → Prop :=
+fun S n i h => ∀ U ⊆ S.erase i, #U ≤ h → ¬n i ∣ ∏ j ∈ U, n j
+def KPrim.holders : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → Finset ℕ :=
+fun S n t p => {i ∈ S.erase t | p ∣ n i}
+def KPrim.Owner : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → Prop :=
+fun S n k t p =>
+  Nat.Prime p ∧ p ∣ n t ∧ #(holders S n t p) < k ∧ ∑ i ∈ holders S n t p, (n i).factorization p < (n t).factorization p
+KPrim.Paper.theorem1 (k : ℕ) (hk : 2 ≤ k) (T : Finset ℕ) (ht : ∀ t ∈ T, 1 < t)
+  (hs : ∀ t ∈ T, ∀ U ⊆ T.erase t, #U ≤ k → ¬t ∣ ∏ u ∈ U, u) :
+  ∑ t ∈ T, ↑t ^ (-(↑k)⁻¹) ≤ ∑ p ∈ T.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹) ∧
+    (∑ t ∈ T, ↑t ^ (-(↑k)⁻¹) = ∑ p ∈ T.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹) ↔ ∀ t ∈ T, Nat.Prime t)
+'KPrim.Paper.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.corollary2 (k : ℕ) (hk : 2 ≤ k) :
+  (∀ (r : ℝ), (∀ (T : Set ℕ), Primitive k T → Dominates T r) ↔ 1 / ↑k ≤ r) ∧
+    (∀ (r : ℝ), (∀ (T : Set ℕ), Strong k T → Dominates T r) ↔ 1 / ↑k ≤ r) ∧ tau k = 1 / ↑k ∧ tauStrong k = 1 / ↑k
+'KPrim.Paper.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.lemma3 (I : Finset ℕ) (n : ℕ → ℕ) (k t h : ℕ) (hn : ∀ j ∈ I, 1 < n j) (ht : t ∈ I) (hh : 0 < h) (hk : h ≤ k)
+  (hs : safe I n t h) (hno : ∀ (p : ℕ), ¬Owner I n k t p) :
+  ∃ d,
+    1 < d ∧
+      d ∣ n t ∧
+        ¬Nat.Prime d ∧
+          ↑(n t) ^ (-(↑h)⁻¹) ≤ ↑d.minFac ^ (1 - (↑k)⁻¹) / ↑d ∧
+            ∀ u ∈ I, u ≠ t → d ∣ n u → ∀ (p : ℕ), Nat.Prime p → p ∣ d → (n u).factorization p < (n t).factorization p
+'KPrim.Paper.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.lemma4 (p : ℕ) (hp : Nat.Prime p) (b : ℝ) (hb : 2 / 3 ≤ b) (E : Finset ℕ) (he : ∀ e ∈ E, 1 < e)
+  (hs : ∀ e ∈ E, ∀ (q : ℕ), Nat.Prime q → q ∣ e → q ≤ p)
+  (ha : ∀ e ∈ E, ∀ f ∈ E, e.primeFactors = f.primeFactors → e ∣ f → e = f) : ∑ e ∈ E, ↑e.minFac ^ b / ↑e < ↑p ^ b
+'KPrim.Paper.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]

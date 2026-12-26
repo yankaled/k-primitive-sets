@@ -1,6 +1,6 @@
 # The critical exponents of k-primitive sets
 
-[Paper](critical-exponents.pdf) · [LaTeX](critical-exponents.tex) · [Lean theorem](lean/KLower.lean#L226) · [Verification log](lean/verification.txt) · [Report a correction](https://github.com/yankaled/k-primitive-sets/issues/new)
+[Paper](critical-exponents.pdf) · [LaTeX](critical-exponents.tex) · [Lean statements](lean/PaperAudit.lean) · [Coverage report](lean/REPORT.md) · [Verification log](lean/verification.txt) · [Report a correction](https://github.com/yankaled/k-primitive-sets/issues/new)
 
 A set of integers greater than one is *k-primitive* if no member divides a product of at most $k$ distinct other members. How large must the exponent $\lambda$ be for the primes to maximize the sum of $n^{-\lambda}$ up to every cutoff?
 
@@ -24,16 +24,22 @@ Equality holds exactly when every member of $T$ is prime. The [endpoint proof](l
 
 ## Reproduction
 
-The [Lean guide](lean/README.md) maps the proofs to the paper. The recorded run compiled all 16 modules and replayed their declarations with Lean 4.34.1. The toolchain and Mathlib revision are pinned. With elan, Git and Python 3 installed, run the following commands from the repository root.
+The [Lean guide](lean/README.md) maps the proofs to the paper. [PaperAudit.lean](lean/PaperAudit.lean) collects Theorem 1, Corollary 2 and Lemmas 3 and 4. The [axiom reports](lean/paper-audit.txt) list only `propext`, `Classical.choice` and `Quot.sound`.
+
+The recorded run compiled all 17 modules and replayed their declarations with Lean 4.34.1. The toolchain and Mathlib revision are pinned. With elan, Git and Python 3 installed, run the following commands from the repository root.
 
 ```sh
 cd lean
 lake update
 lake exe cache get
-lake env python3 verify.py
+lake env python3 check_paper.py
 ```
 
 Run `latexmk -pdf critical-exponents.tex` from the repository root to rebuild the paper.
+
+## Related research
+
+[Sharp Erdős sums on primitive sets](https://github.com/yankaled/farhi-primitive-sets) studies when the primes maximize a translated Erdős sum and when the supremum is unattained.
 
 ## Acknowledgment and citation
 

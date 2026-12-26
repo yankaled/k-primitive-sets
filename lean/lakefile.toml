@@ -1,5 +1,5 @@
 name = "k_primitive"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["KStatement"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "KStatement"
-roots = ["KBins", "KLabel", "KPay", "KSupport", "KSmall", "KGrowth", "KTerminal", "KRemove", "TwoPrimitive", "KFinal", "KCutoff", "KStatement", "KStrict", "KEqual", "KGrid", "KLower"]
+roots = ["KBins", "KLabel", "KPay", "KSupport", "KSmall", "KGrowth", "KTerminal", "KRemove", "TwoPrimitive", "KFinal", "KCutoff", "KStatement", "KStrict", "KEqual", "KGrid", "KLower", "PaperAudit"]

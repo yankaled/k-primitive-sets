@@ -8,7 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 MODULES = """KBins KLabel KPay KSupport KSmall KGrowth KTerminal KRemove
-TwoPrimitive KFinal KCutoff KStatement KStrict KEqual KGrid KLower""".split()
+TwoPrimitive KFinal KCutoff KStatement KStrict KEqual KGrid KLower PaperAudit""".split()
 
 
 def run(*args):
@@ -26,4 +26,4 @@ with tempfile.TemporaryDirectory(prefix="kprim-") as out:
         run("lean", "-DwarningAsError=true", "-o", str(Path(out) / (name + ".olean")), source)
     print("Replaying declarations against their imports", flush=True)
     run("leanchecker", "-v", *MODULES)
-    print("All 16 modules passed compilation and kernel replay.")
+    print("All 17 modules passed compilation and kernel replay.")

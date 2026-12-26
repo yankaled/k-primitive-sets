@@ -1,6 +1,6 @@
 # The critical exponents of k-primitive sets
 
-The accompanying Lean 4 files prove Theorem 1 and both directions of Corollary 2 for every integer k at least 2. The main declarations are in the KPrim namespace.
+[PaperAudit.lean](PaperAudit.lean) collects the four numbered results in manuscript order. The [coverage report](REPORT.md) explains the hypotheses and the [axiom reports](paper-audit.txt) list the dependencies. The declarations below belong to the KPrim namespace unless otherwise indicated.
 
 | File | Declaration | Claim |
 |---|---|---|
@@ -26,12 +26,14 @@ Use elan, Git and Python 3. Run the following commands in this directory. The in
 ```sh
 lake update
 lake exe cache get
-lake env python3 verify.py
+lake env python3 check_paper.py
 ```
 
-The toolchain is Lean 4.34.1. The mathlib revision is d13f23b723b8a846827a245b89c10fc7d3f11612. If the same toolchain and prebuilt libraries are already on PATH and LEAN_PATH, run python3 verify.py directly.
+The toolchain is Lean 4.34.1. The mathlib revision is d13f23b723b8a846827a245b89c10fc7d3f11612. If the same toolchain and prebuilt libraries are already on PATH and LEAN_PATH, run `python3 check_paper.py` directly.
 
-The script checks the small-prime table with rational arithmetic, compiles all sixteen modules in a temporary directory with warnings treated as errors, and runs leanchecker on the results. It prints the source hashes, main statements and their axioms. The expected axioms are propext, Classical.choice and Quot.sound. Kernel replay uses the same Lean kernel. Run python3 check_constants.py to check the numerical table alone.
+The script checks the small-prime table with rational arithmetic, compiles all seventeen modules (including PaperAudit) in a temporary directory with warnings treated as errors, and runs leanchecker on the results. It prints the source hashes, main statements and their axioms. The expected axioms are propext, Classical.choice and Quot.sound. Kernel replay uses the same Lean kernel. Run python3 check_constants.py to check the numerical table alone.
+
+To inspect the [saved log](verification.txt) without rebuilding, run `python3 check_paper.py --log verification.txt`. This checks the source hashes against the [v1.0.0 record](verification-v1.0.0.txt), confirms that all 17 modules appear in the replay log and checks the axiom reports.
 
 ## Correspondence with the paper
 
